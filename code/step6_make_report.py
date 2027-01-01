@@ -360,6 +360,6 @@ para("（3）在预测任务中，基准 LSTM 由于学习了压力的绝对水�
      "把预测目标改为变化量后，模型对压力水平不再敏感，MAE 从 %.4f 降到 %.4f。这说明针对数据特点设计输入和输出的形式，"
      "往往比单纯调整网络参数更重要。" % (base_mae, opt_mae))
 
-out_path = os.path.join(BASE_DIR, "实验报告.docx")
+out_path = os.path.join(BASE_DIR, "智能2401-2024040347-黄天石-机器学习大作业报告.docx")
 doc.save(out_path)
 print("报告已保存：", out_path)
