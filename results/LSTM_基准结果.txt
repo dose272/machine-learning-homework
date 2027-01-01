@@ -1,0 +1,6 @@
+窗口长度: 10
+hidden_size: 32, num_layers: 1, dropout: 0.0, lr: 0.001, epochs: 50
+验证损失最低的轮数: 46
+验证集 MAE 1.5280 MSE 4.5275 RMSE 2.1278
+测试集 MAE 5.3681 MSE 240.5995 RMSE 15.5113
+直接用当前值预测 MAE 2.1556 MSE 11.4203 RMSE 3.3794
