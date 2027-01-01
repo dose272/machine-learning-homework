@@ -12,6 +12,9 @@ BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIG_DIR = os.path.join(BASE_DIR, "results", "figures")
 RESULT_DIR = os.path.join(BASE_DIR, "results")
 
+# 代码、数据和结果的 GitHub 下载链接，写在报告摘要里
+DOWNLOAD_LINK = "https://github.com/dose272/machine-learning-homework"
+
 
 # ---------------- 读取结果文件 ----------------
 def read_kv(path):
@@ -34,7 +37,7 @@ def read_kv(path):
 
 
 def get_number(text):
-    # 从 "MAE 1.2345 MSE 2.3 RMSE 4.5" 这样的字符串里取出第 n 个数字
+    # 从 "MAE 1.2345 MSE 2.3 RMSE 4.5" 这样的字符串里取出所有数字
     return [float(v) for v in text.replace(",", " ").split() if v.replace(".", "", 1).isdigit()]
 
 
@@ -128,9 +131,6 @@ para("附加题：基于深度学习（LSTM）的数据集预测", align="center
 doc.add_paragraph()
 
 # ---------------- 摘要 ----------------
-# 上传到 GitHub 或百度网盘后，把链接填在这里，再运行一次本文件
-DOWNLOAD_LINK = "（上传后把下载链接填在这里）"
-
 doc.add_heading("摘要", level=1)
 para("本实验使用 TE（Tennessee Eastman）工业过程数据集完成了分类和预测两部分任务。"
      "基础题中，用 KNN、SVM、随机森林三种有监督方法和 KMeans 一种无监督方法对 22 类工况进行分类，"
@@ -140,7 +140,7 @@ para("本实验使用 TE（Tennessee Eastman）工业过程数据集完成了分
      "基准模型的 MAE 为 %.4f；把预测目标改为变化量并调整网络结构后，MAE 降到 %.4f，RMSE 从 %.4f 降到 %.4f。"
      % (pct(knn_acc), pct(svm_acc), pct(rf_acc), pct(km_acc), pct(acc_final),
         base_mae, opt_mae, base_rmse, opt_rmse))
-para("全部实验代码、训练和测试数据以及实验结果均已上传，下载链接：%s" % DOWNLOAD_LINK)
+para("全部实验代码、训练和测试数据以及实验结果均已上传到 GitHub，下载链接：%s" % DOWNLOAD_LINK)
 para("关键词：机器学习；故障分类；时间序列预测；随机森林；LSTM")
 
 # ---------------- 一、实验概述 ----------------
@@ -185,6 +185,7 @@ para("step3_optimize.py：基础题，对随机森林进行优化；")
 para("step4_lstm_predict.py：附加题，基准 LSTM 预测实验；")
 para("step5_lstm_optimize.py：附加题，对 LSTM 进行优化；")
 para("step6_make_report.py：生成本实验报告。")
+para("rnn_common.py 是附加题两个脚本共用的函数文件，不需要单独运行。")
 para("数据文件在 data 文件夹（TE_raw 为原始数据，TE_train.csv 和 TE_test.csv 为处理后的训练集和测试集），"
      "可视化结果图在 results/figures 文件夹，各项指标结果在 results 文件夹。")
 
